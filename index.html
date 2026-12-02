@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AN & F GROUP – MOD NIGHT SHIFT REPORT</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #111;
+            background-color: #f4f4f4;
+            font-size: 13px;
+        }
+        .navbar {
+            background-color: #8B4513;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar img {
+            height: 50px;
+            width: auto;
+            max-width: 150px;
+        }
+        .navbar h2 {
+            color: white;
+            margin: 0;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .page-sheet {
+            background: #ffffff;
+            max-width: 780px;
+            margin: 20px auto;
+            padding: 35px 45px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+        .doc-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0 0 14px 0;
+            text-transform: uppercase;
+        }
+        .top-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .top-meta .meta-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-meta .meta-group.mod-group {
+            flex: 1;
+            min-width: 180px;
+            max-width: 320px;
+        }
+        .top-meta input {
+            width: 150px;
+        }
+        .top-meta .mod-group input {
+            width: 100%;
+        }
+        h3.section-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 18px 0 10px 0;
+        }
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            padding-left: 12px;
+        }
+        .field-row label {
+            width: 280px;
+            flex-shrink: 0;
+            font-weight: normal;
+        }
+        input[type="text"], textarea {
+            border: 1px solid #555;
+            background-color: #dce4f7;
+            padding: 3px 6px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111;
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: 1px solid #8B4513;
+            background-color: #eef3ff;
+        }
+        .field-row input[type="text"] {
+            flex: 1;
+            height: 24px;
+        }
+        .box-area {
+            width: 100%;
+            height: 46px;
+            resize: vertical;
+            margin-bottom: 6px;
+        }
+        .signoff-section {
+            margin-top: 22px;
+        }
+        .signoff-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 650px;
+        }
+        .signoff-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .signoff-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 240px;
+        }
+        .signoff-item label {
+            width: 75px;
+            flex-shrink: 0;
+        }
+        .signoff-item input[type="text"] {
+            width: 100%;
+            height: 24px;
+        }
+        .sig-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        canvas.sig-pad {
+            width: 100%;
+            height: 85px;
+            border: 1px solid #555;
+            background-color: #dce4f7;
+            touch-action: none;
+            display: block;
+            box-sizing: border-box;
+        }
+        .clear-sig-btn {
+            align-self: flex-start;
+            padding: 3px 8px;
+            font-size: 11px;
+            background-color: #666;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .clear-sig-btn:hover {
+            background-color: #444;
+        }
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .actions button {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .actions button:hover {
+            background-color: #5c2e0d;
+        }
+        .actions button.secondary {
+            background-color: #555;
+        }
+        .actions button.secondary:hover {
+            background-color: #333;
+        }
+        @media (max-width: 600px) {
+            .page-sheet {
+                padding: 18px 14px;
+                margin: 10px;
+            }
+            .navbar {
+                padding: 8px 12px;
+            }
+            .navbar img {
+                height: 36px;
+                max-width: 90px;
+            }
+            .navbar h2 {
+                font-size: 14px;
+            }
+            .field-row {
+                flex-direction: column;
+                align-items: stretch;
+                padding-left: 0;
+                gap: 3px;
+                margin-bottom: 10px;
+            }
+            .field-row label {
+                width: auto;
+            }
+        }
+        @media print {
+            body { background: white; }
+            .actions, .clear-sig-btn { display: none; }
+            .page-sheet {
+                box-shadow: none;
+                margin: 0;
+                padding: 20px 30px;
+                max-width: 100%;
+            }
+            .navbar {
+                background-color: #8B4513 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            input[type="text"], textarea, canvas.sig-pad {
+                background-color: #dce4f7 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <img src="your-left-logo.png" alt="Left Logo">
+        <h2>AN &amp; F GROUP – MOD NIGHT SHIFT REPORT</h2>
+        <img src="your-right-logo.png" alt="Right Logo">
+    </div>
+
+    <div class="page-sheet">
+        <form id="handoverForm">
+            <div class="doc-title">AN &amp; F GROUP – MOD NIGHT SHIFT REPORT</div>
+
+            <div class="top-meta">
+                <div class="meta-group">
+                    <label for="reportDate">Date:</label>
+                    <input type="text" id="reportDate" class="ddmmyyyy" placeholder="DD/MM/YYYY" maxlength="10">
+                </div>
+                <div class="meta-group mod-group">
+                    <label for="modName">MOD:</label>
+                    <input type="text" id="modName">
+                </div>
+            </div>
+
+            <h3 class="section-title">1. Admin &amp; Support Units (Tick or comment for each)</h3>
+            <div class="field-row"><label>Maintenance:</label><input type="text"></div>
+            <div class="field-row"><label>Housekeeping:</label><input type="text"></div>
+            <div class="field-row"><label>Security (Incidents):</label><input type="text"></div>
+            <div class="field-row"><label>Cars Left:</label><input type="text"></div>
+            <div class="field-row"><label>Deliveries:</label><input type="text"></div>
+            <div class="field-row"><label>Staff Welfare (Meals/Transport):</label><input type="text"></div>
+            <div class="field-row"><label>Utilities (Power/Water):</label><input type="text"></div>
+            <div class="field-row"><label>Stores (Requests/Deliveries):</label><input type="text"></div>
+            <div class="field-row"><label>IT/POS Systems:</label><input type="text"></div>
+
+            <h3 class="section-title">2. Business Units (Tick or comment each)</h3>
+            <div class="field-row"><label>Forecourt:</label><input type="text"></div>
+            <div class="field-row"><label>Service Bay:</label><input type="text"></div>
+            <div class="field-row"><label>Tyre Center:</label><input type="text"></div>
+            <div class="field-row"><label>Supermarket:</label><input type="text"></div>
+            <div class="field-row"><label>Bakery &amp; Pastry:</label><input type="text"></div>
+            <div class="field-row"><label>Kitchens &amp; Ice-cream prodn:</label><input type="text"></div>
+            <div class="field-row"><label>Restaurant:</label><input type="text"></div>
+            <div class="field-row"><label>Bar:</label><input type="text"></div>
+            <div class="field-row"><label>Gardens:</label><input type="text"></div>
+
+            <h3 class="section-title">3. Steel Line Remains</h3>
+            <textarea class="box-area"></textarea>
+
+            <h3 class="section-title">4. Incidents / Action Points</h3>
+            <textarea class="box-area"></textarea>
+
+            <div class="signoff-section">
+                <h3 class="section-title">MOD Sign-off</h3>
+                <div class="signoff-grid">
+                    <div class="signoff-row">
+                        <div class="signoff-item">
+                            <label for="signoffName">Name:</label>
+                            <input type="text" id="signoffName">
+                        </div>
+                        <div class="signoff-item">
+                            <label>Signature:</label>
+                            <div class="sig-wrapper">
+                                <canvas id="sigCanvas" class="sig-pad"></canvas>
+                                <button type="button" class="clear-sig-btn" onclick="clearSignature()">Clear Signature</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="signoff-row">
+                        <div class="signoff-item" style="max-width: 325px;">
+                            <label for="signoffDate">Date:</label>
+                            <input type="text" id="signoffDate" class="ddmmyyyy" placeholder="DD/MM/YYYY" maxlength="10">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" onclick="window.print()">Save / Print as PDF</button>
+                <button type="button" class="secondary" onclick="insertCheckmark()">Insert ✓ in Active Field</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Auto-fill today's date in DD/MM/YYYY format
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        const formattedToday = `${dd}/${mm}/${yyyy}`;
+
+        document.getElementById('reportDate').value = formattedToday;
+        document.getElementById('signoffDate').value = formattedToday;
+
+        // Auto-insert slashes as the user types DD/MM/YYYY
+        document.querySelectorAll('.ddmmyyyy').forEach(input => {
+            input.addEventListener('input', function (e) {
+                let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+                if (v.length >= 5) {
+                    e.target.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+                } else if (v.length >= 3) {
+                    e.target.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+                } else {
+                    e.target.value = v;
+                }
+            });
+        });
+
+        // Quick helper to insert a checkmark (✓) into whichever input field was last clicked
+        let lastFocused = null;
+        document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+            el.addEventListener('focus', () => { lastFocused = el; });
+        });
+
+        function insertCheckmark() {
+            if (lastFocused) {
+                lastFocused.value = lastFocused.value ? `✓ ${lastFocused.value}` : '✓ ok';
+                lastFocused.focus();
+            }
+        }
+
+        // Mobile & mouse signature pad using Pointer Events
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const savedData = canvas.toDataURL();
+            canvas.width = Math.max(rect.width * ratio, 1);
+            canvas.height = Math.max(rect.height * ratio, 1);
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#111';
+
+            const img = new Image();
+            img.onload = () => {
+                ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            };
+            img.src = savedData;
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            canvas.setPointerCapture(e.pointerId);
+            drawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!drawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        });
+
+        function stopDrawing(e) {
+            if (!drawing) return;
+            drawing = false;
+            ctx.closePath();
+            if (e && canvas.hasPointerCapture(e.pointerId)) {
+                canvas.releasePointerCapture(e.pointerId);
+            }
+        }
+
+        canvas.addEventListener('pointerup', stopDrawing);
+        canvas.addEventListener('pointercancel', stopDrawing);
+
+        function clearSignature() {
+            const rect = canvas.getBoundingClientRect();
+            ctx.clearRect(0, 0, rect.width, rect.height);
+        }
+
+        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+
+</body>
+</html>
